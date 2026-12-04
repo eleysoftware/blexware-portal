@@ -83,6 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "L0w0tNjkGw-8X10yvNn9E7moFayS-DdywO5zf3sZxbo" },
       { title: "BLEXware — Custom Software, Web Apps & AI Automation" },
       {
         name: "description",
