@@ -116,6 +116,25 @@ function ProposalReviewPage() {
         }
       />
       <Section tone="surface">
+        {!responded && !canRespond ? (
+          <div
+            role="note"
+            aria-labelledby="primary-response-heading"
+            className="mx-auto mb-8 max-w-[8.5in] rounded-2xl border-2 border-primary/40 bg-background p-6 shadow-card"
+          >
+            <h2 id="primary-response-heading" className="text-xl">Primary contact response required</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate">
+              You can review this proposal here. To approve, request changes or decline, sign in
+              with the primary contact email{primaryContactEmail ? ` (${primaryContactEmail})` : ""}.
+              Secondary contacts can review documents and help with UAT, but cannot submit the decision.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button asChild className="shadow-cta">
+                <Link to="/auth">Sign in as primary contact</Link>
+              </Button>
+            </div>
+          </div>
+        ) : null}
         <div className="mx-auto max-w-[8.5in] overflow-hidden rounded-2xl border border-border bg-background shadow-card">
           {proposal.doc ? (
             <DocumentPreview doc={proposal.doc} />
@@ -134,14 +153,9 @@ function ProposalReviewPage() {
               {proposal.note ? ` — “${proposal.note}”` : ""}
             </p>
           ) : !canRespond ? (
-            <div>
-              <h2 className="text-xl">Primary contact response required</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate">
-                You can review this proposal here. To approve, request changes or decline, sign in
-                with the primary contact email{primaryContactEmail ? ` (${primaryContactEmail})` : ""}.
-                Secondary contacts can review documents and help with UAT, but cannot submit the decision.
-              </p>
-            </div>
+            <p className="text-sm text-slate">
+              A decision on this proposal must come from the primary contact — see the note at the top of this page.
+            </p>
           ) : (
             <>
               <h2 className="text-xl">Your response</h2>
