@@ -56,7 +56,7 @@ export function Header() {
             <Link to={portalLink}>{signedIn ? "My portal" : "Client login"}</Link>
           </Button>
           <Button asChild className="cta-emerald hidden shadow-cta sm:inline-flex">
-            <Link to="/free-quote">Get a Free Quote</Link>
+            <Link to="/get-started">Get Started</Link>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -89,8 +89,8 @@ export function Header() {
                   </Link>
                 </Button>
                 <Button asChild className="mt-2 w-full">
-                  <Link to="/free-quote" onClick={() => setOpen(false)}>
-                    Get a Free Quote
+                  <Link to="/get-started" onClick={() => setOpen(false)}>
+                    Get Started
                   </Link>
                 </Button>
               </nav>

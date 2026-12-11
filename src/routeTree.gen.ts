@@ -15,7 +15,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FreeQuoteRouteImport } from './routes/free-quote'
+import { Route as GetStartedRouteImport } from './routes/get-started'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as IndustriesRouteImport } from './routes/industries'
+import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -29,6 +32,7 @@ import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminImportRouteImport } from './routes/_authenticated/admin/import'
+import { Route as AuthenticatedAdminPackagesRouteImport } from './routes/_authenticated/admin/packages'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal/index'
 import { Route as ApiResourcesFileRouteImport } from './routes/api/resources/file'
 import { Route as AuthenticatedAdminInvoicesNewRouteImport } from './routes/_authenticated/admin/invoices/new'
@@ -68,9 +72,24 @@ const FreeQuoteRoute = FreeQuoteRouteImport.update({
   path: '/free-quote',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GetStartedRoute = GetStartedRouteImport.update({
+  id: '/get-started',
+  path: '/get-started',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndustriesRoute = IndustriesRouteImport.update({
   id: '/industries',
   path: '/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PackagesRoute = PackagesRouteImport.update({
+  id: '/packages',
+  path: '/packages',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -139,6 +158,12 @@ const AuthenticatedAdminImportRoute =
     path: '/admin/import',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminPackagesRoute =
+  AuthenticatedAdminPackagesRouteImport.update({
+    id: '/admin/packages',
+    path: '/admin/packages',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPortalIndexRoute =
   AuthenticatedPortalIndexRouteImport.update({
     id: '/portal/',
@@ -197,7 +222,10 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/free-quote': typeof FreeQuoteRoute
+  '/get-started': typeof GetStartedRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/industries': typeof IndustriesRoute
+  '/packages': typeof PackagesRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/services': typeof ServicesRoute
@@ -210,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/portfolio/': typeof PortfolioIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/admin/import': typeof AuthenticatedAdminImportRoute
+  '/admin/packages': typeof AuthenticatedAdminPackagesRoute
   '/api/resources/file': typeof ApiResourcesFileRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
@@ -227,7 +256,10 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/free-quote': typeof FreeQuoteRoute
+  '/get-started': typeof GetStartedRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/industries': typeof IndustriesRoute
+  '/packages': typeof PackagesRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/services': typeof ServicesRoute
@@ -240,6 +272,7 @@ export interface FileRoutesByTo {
   '/portfolio': typeof PortfolioIndexRoute
   '/resources': typeof ResourcesIndexRoute
   '/admin/import': typeof AuthenticatedAdminImportRoute
+  '/admin/packages': typeof AuthenticatedAdminPackagesRoute
   '/api/resources/file': typeof ApiResourcesFileRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
@@ -259,7 +292,10 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/free-quote': typeof FreeQuoteRoute
+  '/get-started': typeof GetStartedRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/industries': typeof IndustriesRoute
+  '/packages': typeof PackagesRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/services': typeof ServicesRoute
@@ -272,6 +308,7 @@ export interface FileRoutesById {
   '/portfolio/': typeof PortfolioIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/_authenticated/admin/import': typeof AuthenticatedAdminImportRoute
+  '/_authenticated/admin/packages': typeof AuthenticatedAdminPackagesRoute
   '/api/resources/file': typeof ApiResourcesFileRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
@@ -291,7 +328,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/free-quote'
+    | '/get-started'
+    | '/how-it-works'
     | '/industries'
+    | '/packages'
     | '/privacy'
     | '/security'
     | '/services'
@@ -304,6 +344,7 @@ export interface FileRouteTypes {
     | '/portfolio/'
     | '/resources/'
     | '/admin/import'
+    | '/admin/packages'
     | '/api/resources/file'
     | '/admin/'
     | '/portal/'
@@ -321,7 +362,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/free-quote'
+    | '/get-started'
+    | '/how-it-works'
     | '/industries'
+    | '/packages'
     | '/privacy'
     | '/security'
     | '/services'
@@ -334,6 +378,7 @@ export interface FileRouteTypes {
     | '/portfolio'
     | '/resources'
     | '/admin/import'
+    | '/admin/packages'
     | '/api/resources/file'
     | '/admin'
     | '/portal'
@@ -352,7 +397,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/free-quote'
+    | '/get-started'
+    | '/how-it-works'
     | '/industries'
+    | '/packages'
     | '/privacy'
     | '/security'
     | '/services'
@@ -365,6 +413,7 @@ export interface FileRouteTypes {
     | '/portfolio/'
     | '/resources/'
     | '/_authenticated/admin/import'
+    | '/_authenticated/admin/packages'
     | '/api/resources/file'
     | '/_authenticated/admin/'
     | '/_authenticated/portal/'
@@ -384,7 +433,10 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   FreeQuoteRoute: typeof FreeQuoteRoute
+  GetStartedRoute: typeof GetStartedRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   IndustriesRoute: typeof IndustriesRoute
+  PackagesRoute: typeof PackagesRoute
   PrivacyRoute: typeof PrivacyRoute
   SecurityRoute: typeof SecurityRoute
   ServicesRoute: typeof ServicesRoute
@@ -447,11 +499,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreeQuoteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/get-started': {
+      id: '/get-started'
+      path: '/get-started'
+      fullPath: '/get-started'
+      preLoaderRoute: typeof GetStartedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries': {
       id: '/industries'
       path: '/industries'
       fullPath: '/industries'
       preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/packages': {
+      id: '/packages'
+      path: '/packages'
+      fullPath: '/packages'
+      preLoaderRoute: typeof PackagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -545,6 +618,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminImportRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/packages': {
+      id: '/_authenticated/admin/packages'
+      path: '/admin/packages'
+      fullPath: '/admin/packages'
+      preLoaderRoute: typeof AuthenticatedAdminPackagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/portal/': {
       id: '/_authenticated/portal/'
       path: '/portal'
@@ -613,6 +693,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminImportRoute: typeof AuthenticatedAdminImportRoute
+  AuthenticatedAdminPackagesRoute: typeof AuthenticatedAdminPackagesRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
   AuthenticatedAdminInvoicesNewRoute: typeof AuthenticatedAdminInvoicesNewRoute
@@ -622,6 +703,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminImportRoute: AuthenticatedAdminImportRoute,
+  AuthenticatedAdminPackagesRoute: AuthenticatedAdminPackagesRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
   AuthenticatedAdminInvoicesNewRoute: AuthenticatedAdminInvoicesNewRoute,
@@ -639,7 +721,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   FreeQuoteRoute: FreeQuoteRoute,
+  GetStartedRoute: GetStartedRoute,
+  HowItWorksRoute: HowItWorksRoute,
   IndustriesRoute: IndustriesRoute,
+  PackagesRoute: PackagesRoute,
   PrivacyRoute: PrivacyRoute,
   SecurityRoute: SecurityRoute,
   ServicesRoute: ServicesRoute,

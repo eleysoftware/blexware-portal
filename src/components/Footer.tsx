@@ -7,7 +7,9 @@ import { CONTACT_EMAIL, SITE_NAME } from "@/content/site";
 
 const company = [
   { to: "/about" as const, label: "About" },
-  { to: "/portfolio" as const, label: "Portfolio" },
+  { to: "/packages" as const, label: "Packages & Pricing" },
+  { to: "/how-it-works" as const, label: "How It Works" },
+  { to: "/portfolio" as const, label: "Projects" },
   { to: "/resources" as const, label: "Resources" },
   { to: "/contact" as const, label: "Contact" },
 ];
@@ -64,6 +66,7 @@ export function Footer() {
               Industries
             </Link>
           </li>
+
           <li>
             <Link to="/auth" className="hover:text-headline">
               Client portal

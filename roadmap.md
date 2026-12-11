@@ -9,3 +9,10 @@
 - [x] Add secondary client collaborators to projects, imports, client editing, portal reads and email CC delivery.
 - [x] Keep approvals, signatures and completion responses primary-contact-only; allow collaborators to edit milestone details and move UAT items only.
 - [x] Move SOW controls above a bounded document preview and keep revision history accessible.
+
+## Website Revenue Command Center (spec: docs/revenue-command-center-spec.md)
+- [x] Phase 0: audit existing quote, project, invoice and PayPal systems; add unit/integration/e2e test requirements to the spec.
+- [x] Phase 1: service catalog with admin editor, Packages & Pricing, How It Works, Get Started pages, menu and homepage packages.
+- [ ] Phase 2: checkout (guest + signed-in) through the existing PayPal integration.
+- [ ] Phase 3: orders, deposit-triggered project activation, exception queue.
+- [ ] Phase 4: Revenue Command Center dashboard and lightweight CRM.

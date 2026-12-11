@@ -287,6 +287,9 @@ function AdminDashboard() {
               : "Scheduled invoice mail: no run recorded yet"}
           </span>
           <Button variant="secondary" size="sm" asChild>
+            <Link to="/admin/packages">Packages & pricing</Link>
+          </Button>
+          <Button variant="secondary" size="sm" asChild>
             <Link to="/admin/import">Import existing project</Link>
           </Button>
           <Button size="sm" asChild className="shadow-cta">

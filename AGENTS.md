@@ -10,3 +10,6 @@
 <!-- LOVABLE:END -->
 - Provider keys/settings resolve from `public.provider_credentials` (server-only table, loaded per request with a 1-minute cache into the `readEnv` overlay) before env variables — keeps the app host-agnostic while env vars remain a fallback.
 - Yearly subscriptions live in `public.subscriptions`; each billing year is a normal invoice linked by `subscription_id`, and renewals run in the nightly cron — keeps payments, reminders and receipts on one path.
+- Service packages live in `public.service_packages` (visitors read active rows only; writes go through admin server functions) and are deactivated, never deleted — past orders must keep their details.
+- Package purchases (Revenue Command Center phases 2–3) must create/link a normal `quotes` row and `invoices`, reusing the existing PayPal provider and webhook — one payment path. Spec: `docs/revenue-command-center-spec.md`.
+- Pricing math lives in `src/lib/packages.ts` (`paymentPlan`, integer cents) and is recomputed on the server; never trust a browser amount.

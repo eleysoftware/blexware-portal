@@ -1000,6 +1000,82 @@ export type Database = {
           },
         ]
       }
+      service_packages: {
+        Row: {
+          active: boolean
+          add_ons: NonNullable<Json>
+          base_price_cents: number
+          category: string
+          created_at: string
+          deliverables: string[]
+          delivery_timeframe: string | null
+          deposit_type: string
+          deposit_value: number
+          description: string | null
+          display_order: number
+          featured: boolean
+          features: string[]
+          id: string
+          name: string
+          payment_options: string[]
+          payment_terms: string | null
+          price_is_starting_at: boolean
+          requires_custom_quote: boolean
+          slug: string
+          summary: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          add_ons?: NonNullable<Json>
+          base_price_cents?: number
+          category?: string
+          created_at?: string
+          deliverables?: string[]
+          delivery_timeframe?: string | null
+          deposit_type?: string
+          deposit_value?: number
+          description?: string | null
+          display_order?: number
+          featured?: boolean
+          features?: string[]
+          id?: string
+          name: string
+          payment_options?: string[]
+          payment_terms?: string | null
+          price_is_starting_at?: boolean
+          requires_custom_quote?: boolean
+          slug: string
+          summary?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          add_ons?: NonNullable<Json>
+          base_price_cents?: number
+          category?: string
+          created_at?: string
+          deliverables?: string[]
+          delivery_timeframe?: string | null
+          deposit_type?: string
+          deposit_value?: number
+          description?: string | null
+          display_order?: number
+          featured?: boolean
+          features?: string[]
+          id?: string
+          name?: string
+          payment_options?: string[]
+          payment_terms?: string | null
+          price_is_starting_at?: boolean
+          requires_custom_quote?: boolean
+          slug?: string
+          summary?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           activation_invoice_id: string | null

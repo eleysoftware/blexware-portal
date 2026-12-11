@@ -23,10 +23,10 @@ export const budgetRanges = [
 export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 
 export const navLinks = [
-  { to: "/industries", label: "Industries" },
   { to: "/services", label: "Services" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/resources", label: "Resources" },
+  { to: "/packages", label: "Packages & Pricing" },
+  { to: "/how-it-works", label: "How It Works" },
+  { to: "/portfolio", label: "Projects" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

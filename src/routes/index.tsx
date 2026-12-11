@@ -1,5 +1,9 @@
 import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+
+import { PackageCard } from "@/components/PackageCard";
+import { publicPackagesQuery } from "@/lib/packages-query";
 import {
   ArrowRight,
   BadgeCheck,
@@ -46,6 +50,7 @@ const description =
   "BLEXware designs and builds custom websites, web applications, mobile apps, and AI automation for businesses across 25+ industries. Get a free quote.";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.prefetchQuery(publicPackagesQuery),
   head: () => ({
     meta: [
       { title },
@@ -63,6 +68,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const { data: packages = [] } = useQuery(publicPackagesQuery); // homepage must never fail if the catalog is unreachable
+  const featured = packages.filter((p) => p.featured).slice(0, 3);
   return (
     <>
       <section className="hero-gradient relative overflow-hidden bg-surface">
@@ -86,7 +93,7 @@ function Home() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/portfolio">See our work</Link>
+                <Link to="/packages">View Packages</Link>
               </Button>
             </div>
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6">
@@ -149,6 +156,29 @@ function Home() {
           </Button>
         </div>
       </Section>
+
+      {featured.length > 0 ? (
+        <Section tone="surface">
+          <SectionHeading
+            eyebrow="Packages"
+            title="Start with a clear price"
+            description="Popular packages with upfront pricing. Pay in full or start with a deposit."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {featured.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} compact />
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button asChild variant="outline">
+              <Link to="/packages">
+                View all packages
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </Section>
+      ) : null}
 
       <Section tone="mint">
         <SectionHeading
