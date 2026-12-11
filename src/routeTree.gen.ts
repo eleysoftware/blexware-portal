@@ -24,6 +24,7 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthCallbackRouteImport } from './routes/auth_.callback'
+import { Route as CheckoutSlugRouteImport } from './routes/checkout/$slug'
 import { Route as InvoiceTokenRouteImport } from './routes/invoice.$token'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
@@ -115,6 +116,11 @@ const TermsRoute = TermsRouteImport.update({
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth_/callback',
   path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
+  id: '/checkout/$slug',
+  path: '/checkout/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InvoiceTokenRoute = InvoiceTokenRouteImport.update({
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/proposal/$token': typeof ProposalTokenRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/proposal/$token': typeof ProposalTokenRoute
@@ -301,6 +309,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/auth_/callback': typeof AuthCallbackRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/invoice/$token': typeof InvoiceTokenRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/proposal/$token': typeof ProposalTokenRoute
@@ -337,6 +346,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/auth/callback'
+    | '/checkout/$slug'
     | '/invoice/$token'
     | '/portfolio/$slug'
     | '/proposal/$token'
@@ -371,6 +381,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/auth/callback'
+    | '/checkout/$slug'
     | '/invoice/$token'
     | '/portfolio/$slug'
     | '/proposal/$token'
@@ -406,6 +417,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/terms'
     | '/auth_/callback'
+    | '/checkout/$slug'
     | '/invoice/$token'
     | '/portfolio/$slug'
     | '/proposal/$token'
@@ -442,6 +454,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  CheckoutSlugRoute: typeof CheckoutSlugRoute
   InvoiceTokenRoute: typeof InvoiceTokenRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   ProposalTokenRoute: typeof ProposalTokenRoute
@@ -560,6 +573,13 @@ declare module '@tanstack/react-router' {
       path: '/auth/callback'
       fullPath: '/auth/callback'
       preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/$slug': {
+      id: '/checkout/$slug'
+      path: '/checkout/$slug'
+      fullPath: '/checkout/$slug'
+      preLoaderRoute: typeof CheckoutSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/invoice/$token': {
@@ -730,6 +750,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  CheckoutSlugRoute: CheckoutSlugRoute,
   InvoiceTokenRoute: InvoiceTokenRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   ProposalTokenRoute: ProposalTokenRoute,

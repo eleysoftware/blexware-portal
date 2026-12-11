@@ -62,10 +62,13 @@ export function PackageCard({ pkg, compact = false }: { pkg: ServicePackage; com
       {!compact && pkg.payment_terms ? <p className="mt-4 text-xs text-slate">{pkg.payment_terms}</p> : null}
       <div className="mt-auto pt-6">
         <Button asChild className="w-full shadow-cta">
-          <Link to="/free-quote">
-            {pkg.requires_custom_quote ? "Request a quote" : "Get started"}
+          {pkg.requires_custom_quote ? (<Link to="/free-quote">
+            Request a quote
             <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
+          </Link>) : (<Link to="/checkout/$slug" params={{ slug: pkg.slug }}>
+            Get started
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>)}
         </Button>
       </div>
     </article>

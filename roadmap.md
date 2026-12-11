@@ -13,6 +13,6 @@
 ## Website Revenue Command Center (spec: docs/revenue-command-center-spec.md)
 - [x] Phase 0: audit existing quote, project, invoice and PayPal systems; add unit/integration/e2e test requirements to the spec.
 - [x] Phase 1: service catalog with admin editor, Packages & Pricing, How It Works, Get Started pages, menu and homepage packages.
-- [ ] Phase 2: checkout (guest + signed-in) through the existing PayPal integration.
+- [x] Phase 2: checkout (guest + signed-in) through the existing PayPal integration (package → project + invoices → existing pay page).
 - [ ] Phase 3: orders, deposit-triggered project activation, exception queue.
 - [ ] Phase 4: Revenue Command Center dashboard and lightweight CRM.

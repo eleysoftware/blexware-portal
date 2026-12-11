@@ -147,3 +147,42 @@ export function normalizePackageRow(row: Record<string, unknown>): ServicePackag
     add_ons: Array.isArray(r.add_ons) ? (r.add_ons as AddOn[]) : [],
   };
 }
+
+/** Checkout emails are trimmed and lower-cased so guests match existing customers and portal accounts. */
+export function normalizeCheckoutEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export const checkoutInputSchema = z.object({
+  slug: z.string().trim().min(1).max(120),
+  option: z.enum(["full", "deposit"]),
+  contactName: z.string().trim().min(2, "Enter your name").max(120),
+  contactEmail: z.string().trim().email("Enter a valid email address").max(254).transform(normalizeCheckoutEmail),
+  company: z.string().trim().max(160).optional(),
+  phone: z.string().trim().max(40).optional(),
+  notes: z.string().trim().max(2000).optional(),
+});
+export type CheckoutInput = z.input<typeof checkoutInputSchema>;
+
+export type CheckoutInvoicePlan = { sequence: number; amountCents: number; label: string; payNow: boolean };
+
+/** Invoices a package purchase creates: the amount due now, then any balance. Always recomputed from the stored package. */
+export function checkoutInvoicePlan(
+  pkg: Pick<ServicePackage, "name" | "base_price_cents" | "deposit_type" | "deposit_value" | "payment_options" | "requires_custom_quote">,
+  option: "full" | "deposit",
+): CheckoutInvoicePlan[] {
+  const plan = paymentPlan(pkg, option);
+  if (!plan.payableOnline) throw new Error("This package needs a custom quote before payment.");
+  const rows: CheckoutInvoicePlan[] = [
+    {
+      sequence: 1,
+      amountCents: plan.dueNowCents,
+      label: option === "full" ? `${pkg.name} — paid in full` : `${pkg.name} — deposit`,
+      payNow: true,
+    },
+  ];
+  if (plan.remainingCents > 0) {
+    rows.push({ sequence: 2, amountCents: plan.remainingCents, label: `${pkg.name} — balance`, payNow: false });
+  }
+  return rows;
+}

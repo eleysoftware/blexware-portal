@@ -378,7 +378,7 @@ All tests run with Playwright (`bun run test:unit`, `test:integration`, `test:e2
 
 ## End-to-end (browser, real user flows) — `tests/e2e/`
 - Phase 1 (`packages.spec.ts`): visitor reaches Packages from the menu and sees "due now"; Get Started page; admin creates a package, sees the deposit preview, it appears publicly, hiding it removes it.
-- Phase 2: guest buys a package with the PayPal sandbox (deposit) and sees confirmation; signed-in customer sees the order in the portal.
+- Phase 2 (`checkout.spec.ts`): guest picks a package, checks out with a deposit and lands on the existing pay page with the server-set $750; DB holds a $750 sent invoice and a $750 draft balance. Signed-in customers match by email into their portal.
 - Phase 3: deposit capture activates the project in the portal; admin pays the balance invoice path; refund appears in history.
 - Phase 4: admin opens the Revenue Command Center, adds a prospect, moves it through the pipeline, records an interaction.
 - Regression (every phase): existing `quote-to-payment.spec.ts` and `collaborators.spec.ts` must still pass.

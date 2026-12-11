@@ -52,6 +52,8 @@ test("secondary collaborators can view and run UAT while only the primary contac
       dest: "/portal",
     });
     await secondary.goto(`/portal/quotes/${quote.id}`);
+    // The collaborator notice sits with the response controls on the Proposal tab.
+    await secondary.getByRole("tab", { name: /^Proposal/ }).click();
     await expect(secondary.getByText(/Approvals, signatures and completion responses are reserved/)).toBeVisible({
       timeout: 20_000,
     });
