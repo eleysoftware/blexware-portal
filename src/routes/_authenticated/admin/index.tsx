@@ -290,6 +290,9 @@ function AdminDashboard() {
             <Link to="/admin/packages">Packages & pricing</Link>
           </Button>
           <Button variant="secondary" size="sm" asChild>
+            <Link to="/admin/orders">Package orders</Link>
+          </Button>
+          <Button variant="secondary" size="sm" asChild>
             <Link to="/admin/import">Import existing project</Link>
           </Button>
           <Button size="sm" asChild className="shadow-cta">

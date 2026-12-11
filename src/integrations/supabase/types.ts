@@ -476,6 +476,89 @@ export type Database = {
           },
         ]
       }
+      orders: {
+        Row: {
+          activated_at: string | null
+          activation_attempts: number
+          activation_error: string | null
+          activation_milestone_id: string | null
+          amount_paid_cents: number
+          created_at: string
+          id: string
+          order_number: string
+          package_id: string | null
+          package_snapshot: NonNullable<Json>
+          payment_option: string
+          payment_status: string
+          quote_id: string
+          required_payment_cents: number
+          status: string
+          total_cents: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string | null
+          activation_attempts?: number
+          activation_error?: string | null
+          activation_milestone_id?: string | null
+          amount_paid_cents?: number
+          created_at?: string
+          id?: string
+          order_number?: string
+          package_id?: string | null
+          package_snapshot: NonNullable<Json>
+          payment_option: string
+          payment_status?: string
+          quote_id: string
+          required_payment_cents: number
+          status?: string
+          total_cents: number
+          updated_at?: string
+        }
+        Update: {
+          activated_at?: string | null
+          activation_attempts?: number
+          activation_error?: string | null
+          activation_milestone_id?: string | null
+          amount_paid_cents?: number
+          created_at?: string
+          id?: string
+          order_number?: string
+          package_id?: string | null
+          package_snapshot?: NonNullable<Json>
+          payment_option?: string
+          payment_status?: string
+          quote_id?: string
+          required_payment_cents?: number
+          status?: string
+          total_cents?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_activation_milestone_id_fkey"
+            columns: ["activation_milestone_id"]
+            isOneToOne: false
+            referencedRelation: "project_milestones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "service_packages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: true
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_events: {
         Row: {
           event_id: string
@@ -1175,6 +1258,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      activate_package_order: { Args: { p_quote_id: string }; Returns: Json }
+      create_package_checkout: {
+        Args: {
+          p_contact: Json
+          p_option: string
+          p_package_id: string
+          p_plan: Json
+          p_snapshot: Json
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1188,6 +1282,24 @@ export type Database = {
       }
       next_invoice_number: { Args: Record<PropertyKey, never>; Returns: string }
       next_quote_number: { Args: Record<PropertyKey, never>; Returns: string }
+      record_package_payment: {
+        Args: {
+          p_amount?: number
+          p_payment_id: string
+          p_status: string
+          p_transaction_id?: string
+        }
+        Returns: Json
+      }
+      record_package_refund: {
+        Args: {
+          p_amount: number
+          p_refund_id: string
+          p_status: string
+          p_transaction_id?: string
+        }
+        Returns: Json
+      }
       viewer_can_access_quote: { Args: { _quote_id: string }; Returns: boolean }
       viewer_email: { Args: Record<PropertyKey, never>; Returns: string }
     }

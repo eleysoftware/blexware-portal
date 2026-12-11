@@ -1,0 +1,58 @@
+import asyncio, json, sys
+from pathlib import Path
+from playwright.async_api import async_playwright, expect
+
+async def main():
+    f = json.loads(Path(sys.argv[1]).read_text())
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        context = await browser.new_context(viewport={"width":1280,"height":1800})
+        page = await context.new_page()
+        page.on("pageerror", lambda e: print("PAGEERROR:", e))
+        page.on("console", lambda m: m.type == "error" and print("CONSOLE ERROR:", m.text))
+        try:
+            await page.goto("http://localhost:8080/auth", wait_until="domcontentloaded")
+            await expect(page.get_by_test_id("signin-submit")).to_be_enabled()
+            await page.get_by_test_id("signin-email").fill(f["admin"]["email"])
+            await page.get_by_test_id("signin-password").fill(f["admin"]["password"])
+            await page.get_by_test_id("signin-submit").click()
+            await expect(page.get_by_role("heading",name="Quote queue",exact=True)).to_be_visible()
+            await page.get_by_role("link",name="Package orders",exact=True).click()
+            card = page.get_by_test_id("order-"+f["orderId"])
+            await expect(card).to_contain_text("activation failed")
+            await expect(card).to_contain_text("$750")
+            await card.get_by_role("button",name="Retry kickoff",exact=True).click()
+            await expect(card).to_contain_text("Kickoff activated")
+            await expect(card.get_by_role("button",name="Retry kickoff",exact=True)).to_have_count(0)
+            await page.screenshot(path=str(Path(sys.argv[1]).parent/"admin_orders.png"))
+            print("PASS: admin sees captured payment, retries failed kickoff, and order becomes active")
+            refund_card = page.get_by_test_id("order-"+f["refundOrderId"])
+            await expect(refund_card).to_contain_text("partially refunded")
+            await expect(refund_card).to_contain_text("$500")
+            await expect(refund_card).to_contain_text("$1,000")
+            print("PASS: partial refund history displays $500 paid and $1,000 remaining")
+            client_context = await browser.new_context(viewport={"width":1280,"height":1800})
+            client = await client_context.new_page()
+            await client.goto("http://localhost:8080/auth",wait_until="domcontentloaded")
+            await expect(client.get_by_test_id("signin-submit")).to_be_enabled()
+            await client.get_by_test_id("signin-email").fill(f["email"])
+            await client.get_by_test_id("signin-password").fill(f["clientPassword"])
+            await client.get_by_test_id("signin-submit").click()
+            await expect(client.get_by_role("heading",name="Your projects",exact=True)).to_be_visible()
+            await client.goto("http://localhost:8080/portal/quotes/"+f["quoteId"],wait_until="domcontentloaded")
+            await client.get_by_role("tab",name="Milestones",exact=False).click()
+            await expect(client.get_by_text("Project kickoff",exact=True)).to_be_visible()
+            await client.screenshot(path=str(Path(sys.argv[1]).parent/"client_kickoff.png"))
+            print("PASS: client portal displays the activated project's kickoff milestone")
+            await client.goto("http://localhost:8080/admin/orders",wait_until="domcontentloaded")
+            await expect(client.get_by_test_id("order-"+f["orderId"])).to_have_count(0)
+            print("PASS: a client cannot read the admin order queue")
+            await client_context.close()
+        except Exception:
+            print("FAILED at",page.url)
+            print(await page.locator("body").aria_snapshot())
+            await page.screenshot(path=str(Path(sys.argv[1]).parent/"failure.png"))
+            raise
+        finally:
+            await browser.close()
+asyncio.run(main())

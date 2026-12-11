@@ -13,3 +13,7 @@
 - Service packages live in `public.service_packages` (visitors read active rows only; writes go through admin server functions) and are deactivated, never deleted — past orders must keep their details.
 - Package purchases (Revenue Command Center phases 2–3) must create/link a normal `quotes` row and `invoices`, reusing the existing PayPal provider and webhook — one payment path. Spec: `docs/revenue-command-center-spec.md`.
 - Pricing math lives in `src/lib/packages.ts` (`paymentPlan`, integer cents) and is recomputed on the server; never trust a browser amount.
+
+- Package orders snapshot catalog scope and prices immutably; checkout and package payment accounting use service-role-only transactional RPCs, while kickoff runs separately with row locking — captures survive activation failures and retries cannot duplicate projects.
+- Payment tests use synthetic sandbox records or intercepted sandbox-only PayPal requests; never use or switch live payment settings — protects real customers and funds.
+- Package order reads/retry actions require server-verified admin role; client project access continues through existing portal/RLS — keeps private order management separate from client collaboration.

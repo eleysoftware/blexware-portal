@@ -568,12 +568,34 @@ export async function applyPaymentStatus(input: {
   providerPaymentId: string;
   status: import("@/lib/payments/service.server").PaymentStatus;
   amountCents?: number;
+  currency?: string;
   paymentMethod?: string | null;
   connector?: string | null;
   processorTransactionId?: string | null;
   failureCode?: string | null;
   failureMessage?: string | null;
 }) {
+  const { recordPackagePayment } = await import("@/lib/orders.server");
+  const packageResult = await recordPackagePayment(input);
+  if (packageResult) {
+    if (packageResult.changed) {
+      // Keep the normal receipt/document path, but never roll back payment for delivery errors.
+      try {
+        await renderInvoiceDocument(packageResult.invoiceId);
+        const { data: invoice } = await adminDb().from("invoices").select("invoice_number").eq("id", packageResult.invoiceId).single();
+        const { data: quote } = await adminDb().from("quotes").select("contact_name, contact_email, secondary_emails").eq("id", packageResult.quoteId).single();
+        if (quote && invoice) {
+          const project = await getProjectPaymentSummary(packageResult.quoteId);
+          const { emailReceipt } = await import("@/lib/engagement-email.server");
+          await emailReceipt({ to: String(quote.contact_email), cc: secondaryEmailCc(quote), name: String(quote.contact_name),
+            invoiceNumber: String(invoice.invoice_number), amountCents: input.amountCents ?? 0,
+            projectBalanceCents: project.balanceCents, remainingInvoices: project.remainingInvoices,
+            nextScheduledSendAt: project.installments.find((row) => row.balanceCents > 0)?.scheduledSendAt ?? null });
+        }
+      } catch (error) { console.error("[orders] receipt delivery failed", error); }
+    }
+    return { applied: true as const, invoicePaymentId: packageResult.invoicePaymentId };
+  }
   const db = adminDb();
   let matchedAttempt = await db
     .from("invoice_payments")
@@ -817,6 +839,25 @@ export async function applyRefundStatus(input: {
   amountCents: number;
   processorRefundId?: string | null;
 }) {
+  const { data: packageRefund, error: packageRefundError } = await adminDb().rpc("record_package_refund", {
+    p_refund_id: input.refundId, p_status: input.status, p_amount: input.amountCents, p_transaction_id: input.processorRefundId ?? null,
+  });
+  if (packageRefundError) throw new Error(packageRefundError.message);
+  if (packageRefund?.handled) {
+    if (packageRefund.changed) {
+      try {
+        const { data: quote } = await adminDb().from("quotes").select("contact_name,contact_email,secondary_emails").eq("id", packageRefund.quoteId).single();
+        const { data: refund } = await adminDb().from("refunds").select("invoice_payment_id").eq("provider_refund_id", input.refundId).single();
+        const { data: payment } = await adminDb().from("invoice_payments").select("invoice_id").eq("id", refund?.invoice_payment_id).single();
+        const { data: invoice } = await adminDb().from("invoices").select("invoice_number").eq("id", payment?.invoice_id).single();
+        if (quote && invoice) {
+          const { emailPaymentUpdate } = await import("@/lib/engagement-email.server");
+          await emailPaymentUpdate({ to: String(quote.contact_email), cc: secondaryEmailCc(quote), name: String(quote.contact_name), invoiceNumber: String(invoice.invoice_number), amountCents: input.amountCents, kind: "refunded" });
+        }
+      } catch (error) { console.error("[orders] refund notification failed", error); }
+    }
+    return;
+  }
   const db = adminDb();
   const { data: refund } = await db
     .from("refunds")

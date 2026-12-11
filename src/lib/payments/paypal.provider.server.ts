@@ -301,8 +301,7 @@ export function createPaypalProvider(environment: PayPalEnvironment = "sandbox")
   async parseWebhook(request: Request): Promise<WebhookParseResult> {
     const { webhookId } = credentials(env);
     if (!webhookId) {
-      console.warn("[paypal] webhook id not configured; skipping verification");
-      return { kind: "ignore" };
+      throw new Error("PayPal webhook verification is not configured");
     }
 
     const body = await request.text();
@@ -311,6 +310,10 @@ export function createPaypalProvider(environment: PayPalEnvironment = "sandbox")
     const authAlgo = request.headers.get("paypal-auth-algo") ?? "";
     const transmissionTime = request.headers.get("paypal-transmission-time") ?? "";
     const signature = request.headers.get("paypal-transmission-sig") ?? "";
+
+    if (![transmissionId, certUrl, authAlgo, transmissionTime, signature].every(Boolean)) {
+      throw new Error("Missing PayPal webhook signature");
+    }
 
     // PayPal webhook signature verification endpoint.
     const verify = await paypalRequest<{ verification_status: string }>(env, "/v1/notifications/verify-webhook-signature", {
@@ -327,7 +330,7 @@ export function createPaypalProvider(environment: PayPalEnvironment = "sandbox")
     });
 
     if (verify.verification_status !== "SUCCESS") {
-      return { kind: "ignore" };
+      throw new Error("Invalid PayPal webhook signature");
     }
 
     const event = JSON.parse(body) as {
@@ -338,6 +341,7 @@ export function createPaypalProvider(environment: PayPalEnvironment = "sandbox")
         status?: string;
         amount?: { currency_code?: string; value?: string };
         parent_payment?: string;
+        supplementary_data?: { related_ids?: { order_id?: string } };
         invoice_id?: string;
       };
     };
@@ -356,9 +360,10 @@ export function createPaypalProvider(environment: PayPalEnvironment = "sandbox")
     if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
       return {
         kind: "payment",
-        providerPaymentId: resource.parent_payment ?? "",
+        providerPaymentId: resource.supplementary_data?.related_ids?.order_id ?? resource.parent_payment ?? "",
         status: "succeeded",
         amountCents: parseAmount(resource.amount?.value),
+        currency: resource.amount?.currency_code ?? "USD",
         processorTransactionId: resource.id ?? null,
       };
     }
@@ -366,18 +371,23 @@ export function createPaypalProvider(environment: PayPalEnvironment = "sandbox")
     if (eventType === "PAYMENT.CAPTURE.DENIED") {
       return {
         kind: "payment",
-        providerPaymentId: resource.parent_payment ?? "",
+        providerPaymentId: resource.supplementary_data?.related_ids?.order_id ?? resource.parent_payment ?? "",
         status: "failed",
         amountCents: parseAmount(resource.amount?.value),
+        currency: resource.amount?.currency_code ?? "USD",
         processorTransactionId: resource.id ?? null,
       };
+    }
+
+    if (eventType === "PAYMENT.CAPTURE.REVERSED") {
+      return { kind: "payment", providerPaymentId: resource.supplementary_data?.related_ids?.order_id ?? resource.parent_payment ?? "", status: "disputed", amountCents: parseAmount(resource.amount?.value), processorTransactionId: resource.id ?? null };
     }
 
     if (eventType === "PAYMENT.CAPTURE.REFUNDED") {
       return {
         kind: "refund",
         refundId: resource.id ?? "",
-        providerPaymentId: resource.parent_payment ?? "",
+        providerPaymentId: resource.supplementary_data?.related_ids?.order_id ?? resource.parent_payment ?? "",
         status: "succeeded",
         amountCents: parseAmount(resource.amount?.value),
       };

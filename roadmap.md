@@ -14,5 +14,6 @@
 - [x] Phase 0: audit existing quote, project, invoice and PayPal systems; add unit/integration/e2e test requirements to the spec.
 - [x] Phase 1: service catalog with admin editor, Packages & Pricing, How It Works, Get Started pages, menu and homepage packages.
 - [x] Phase 2: checkout (guest + signed-in) through the existing PayPal integration (package → project + invoices → existing pay page).
-- [ ] Phase 3: orders, deposit-triggered project activation, exception queue.
+- [x] Phase 3: immutable orders, atomic capture/refund accounting, deposit-triggered kickoff, admin exception retry; unit/integration/browser e2e checks passed.
+- [ ] External PayPal sandbox acceptance (real approval/capture/refund and signed delivery): requires an isolated sandbox runtime; no live settings permitted.
 - [ ] Phase 4: Revenue Command Center dashboard and lightweight CRM.

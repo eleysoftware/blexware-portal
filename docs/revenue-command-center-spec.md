@@ -356,8 +356,8 @@ Consequences for later phases: an "order" will create (or link) a `quotes` row a
 |---|---|---|
 | 0 | Discovery, this audit, test strategy | Done |
 | 1 | Service catalog (`service_packages`), admin catalog editor, Packages & Pricing, How It Works, Get Started, navigation, homepage featured packages | Done |
-| 2 | Checkout (guest + signed-in), email matching, payment option choice, PayPal order create/capture through the existing provider | Planned |
-| 3 | Orders with price snapshots, deposit-triggered project activation, idempotent webhooks, failed-activation exception queue | Planned |
+| 2 | Checkout (guest + signed-in), email matching, payment option choice, PayPal order create/capture through the existing provider | Done |
+| 3 | Orders with price snapshots, deposit-triggered project activation, idempotent webhooks, failed-activation exception queue | Done; external PayPal sandbox transaction acceptance remains unverified |
 | 4 | Revenue Command Center metrics + lightweight CRM | Planned |
 
 # 13. Testing requirements
@@ -382,3 +382,26 @@ All tests run with Playwright (`bun run test:unit`, `test:integration`, `test:e2
 - Phase 3: deposit capture activates the project in the portal; admin pays the balance invoice path; refund appears in history.
 - Phase 4: admin opens the Revenue Command Center, adds a prospect, moves it through the pipeline, records an interaction.
 - Regression (every phase): existing `quote-to-payment.spec.ts` and `collaborators.spec.ts` must still pass.
+
+
+# 14. Phase 3 implementation and acceptance
+
+- New package checkouts atomically create `orders`, a normal `quotes` project, and normal deposit/balance invoices. Older projects and accepted quotes are not rewritten or backfilled.
+- The immutable snapshot includes the catalog scope, descriptions, prices, payment arrangement and required initial payment. Catalog edits never change historical orders.
+- Verified capture recording uses row-locked transactions. Concurrent capture replays cannot credit twice. Pay-full-project captures settle subsequent installments using the existing invoice model.
+- Capturing the required initial payment starts one kickoff milestone in the existing project. It does not declare delivery complete or bypass primary-contact sign-off.
+- Kickoff is a separate transaction. Failure preserves payment, flags the order in Package orders, and provides administrator-only Retry kickoff. Archived/completed projects require review before kickoff.
+- `orders.amount_paid_cents` reflects invoice collections after refunds/reversals; remaining balance is original total minus collections. Refunds and reversals are idempotent. Existing payment history and refund controls remain in the project invoice screen.
+- PayPal signatures are mandatory. Orders v2 captures resolve `supplementary_data.related_ids.order_id`; verified event IDs are deduplicated. Unprocessed failed events may resume.
+- Admin team home links to Package orders, listing the 100 latest orders and activation exceptions. Customers see kickoff through the existing portal Milestones tab.
+
+## Mandatory payment-test safety
+
+All payment tests use PayPal sandbox only, never live settings or funds. Do not switch the business's saved live payment configuration to run a test. Use synthetic sandbox payment/refund records and intercepted sandbox-only provider calls for automated checks. Real external sandbox create/approve/capture/refund requires a separately isolated sandbox environment and must never fall back to live credentials.
+
+## Checks completed
+
+- Unit: deposit threshold, balance calculation, sandbox safety guard; intercepted sandbox signature success/failure, missing signatures, and Orders v2 capture mapping.
+- Integration: concurrent capture and kickoff replays; catalog edits preserve snapshots; immutable original amounts; capture survives activation failure; retry; partial refund replay; stale capture after refund; full-project settlement; second invoice balance payment; reversal replay; unsigned notification rejected.
+- Browser e2e: administrator views captured amount and activation issue, retries kickoff; client sees one kickoff milestone; refunded order shows correct paid/balance amounts; client cannot read admin queue.
+- No real PayPal transaction or actual PayPal-signed webhook delivery was performed. Existing quote-to-payment and collaborator full browser regressions were not rerun in this phase; all existing unit tests were rerun.
