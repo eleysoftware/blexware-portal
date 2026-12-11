@@ -17,3 +17,4 @@
 - Package orders snapshot catalog scope and prices immutably; checkout and package payment accounting use service-role-only transactional RPCs, while kickoff runs separately with row locking — captures survive activation failures and retries cannot duplicate projects.
 - Payment tests use synthetic sandbox records or intercepted sandbox-only PayPal requests; never use or switch live payment settings — protects real customers and funds.
 - Package order reads/retry actions require server-verified admin role; client project access continues through existing portal/RLS — keeps private order management separate from client collaboration.
+- Admin pages share the side menu in `src/routes/_authenticated/admin/route.tsx` (`AdminNav`); configuration cards live on `/admin/settings` tabs, not on the quote queue — keeps daily work separate from setup.

@@ -17,7 +17,7 @@ async def main():
             await page.get_by_test_id("signin-password").fill(f["admin"]["password"])
             await page.get_by_test_id("signin-submit").click()
             await expect(page.get_by_role("heading",name="Quote queue",exact=True)).to_be_visible()
-            await page.get_by_role("link",name="Package orders",exact=True).click()
+            await page.get_by_role("navigation",name="Team portal").get_by_role("link",name="Package orders",exact=True).click()
             card = page.get_by_test_id("order-"+f["orderId"])
             await expect(card).to_contain_text("activation failed")
             await expect(card).to_contain_text("$750")

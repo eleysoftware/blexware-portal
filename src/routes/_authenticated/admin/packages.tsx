@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -188,10 +188,7 @@ function AdminPackagesPage() {
     <>
       <PageHero eyebrow="Team" title="Packages & pricing" description="Manage what's offered on the Packages & Pricing page. Turn a package off instead of deleting it, so past orders keep their details." />
       <Section>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/admin">Back to team home</Link>
-          </Button>
+        <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
           <Button size="sm" className="shadow-cta" onClick={() => setForm({ ...emptyForm })}>
             New package
           </Button>

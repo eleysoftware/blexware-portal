@@ -30,7 +30,6 @@ function OrdersPage() {
   return <>
     <PageHero eyebrow="Team portal" title="Package orders" description="Original package scope, payment progress, and project kickoff—all linked to your existing projects and invoices." />
     <Section tone="surface">
-      <Button variant="outline" asChild><Link to="/admin">Back to team home</Link></Button>
       {orders.isPending && <p role="status" className="mt-6 text-slate">Loading orders…</p>}
       {orders.error && <p role="alert" className="mt-6 text-destructive">Unable to load orders. Please try again.</p>}
       {exceptions.length > 0 && <aside role="alert" className="mt-6 rounded-xl border border-destructive p-5"><h2 className="font-heading text-xl font-semibold">Kickoff needs attention</h2><p className="text-slate">{exceptions.length} paid order(s) need review. Payment remains recorded; retry kickoff below.</p></aside>}

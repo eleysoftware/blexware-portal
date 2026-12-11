@@ -4,18 +4,13 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { CreateTeamMemberCard } from "@/components/CreateTeamMemberCard";
 import { CleanupTestClientsDialog } from "@/components/admin/CleanupTestClientsDialog";
 import { DeleteProjectDialog } from "@/components/DeleteProjectDialog";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { EditClientDialog } from "@/components/admin/EditClientDialog";
-import { PaymentEnvironmentCard } from "@/components/admin/PaymentEnvironmentCard";
 import { InvoiceStatusControl } from "@/components/admin/InvoiceStatusControl";
 import { InvoiceDateEditor } from "@/components/admin/InvoiceDateEditor";
-import { PaymentMethodSettingsCard } from "@/components/admin/PaymentMethodSettingsCard";
-import { HostingSubscriptionsCard } from "@/components/admin/HostingSubscriptionsCard";
-import { ProviderCredentialsCard } from "@/components/admin/ProviderCredentialsCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -286,18 +281,6 @@ function AdminDashboard() {
                 }`
               : "Scheduled invoice mail: no run recorded yet"}
           </span>
-          <Button variant="secondary" size="sm" asChild>
-            <Link to="/admin/packages">Packages & pricing</Link>
-          </Button>
-          <Button variant="secondary" size="sm" asChild>
-            <Link to="/admin/orders">Package orders</Link>
-          </Button>
-          <Button variant="secondary" size="sm" asChild>
-            <Link to="/admin/import">Import existing project</Link>
-          </Button>
-          <Button size="sm" asChild className="shadow-cta">
-            <Link to="/admin/invoices/new">New invoice</Link>
-          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild><Button variant="outline" size="sm">More</Button></DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -769,14 +752,6 @@ function AdminDashboard() {
           )}
         </div>
 
-
-        <PaymentEnvironmentCard />
-
-        <HostingSubscriptionsCard />
-        <PaymentMethodSettingsCard />
-        <ProviderCredentialsCard />
-
-        <CreateTeamMemberCard />
       </Section>
     </>
   );
