@@ -16,4 +16,5 @@
 - [x] Phase 2: checkout (guest + signed-in) through the existing PayPal integration (package → project + invoices → existing pay page).
 - [x] Phase 3: immutable orders, atomic capture/refund accounting, deposit-triggered kickoff, admin exception retry; unit/integration/browser e2e checks passed.
 - [ ] External PayPal sandbox acceptance (real approval/capture/refund and signed delivery): requires an isolated sandbox runtime; no live settings permitted.
-- [ ] Phase 4: Revenue Command Center dashboard and lightweight CRM.
+- [x] Phase 4: Revenue Command Center dashboard (/admin/revenue) and lightweight CRM (/admin/prospects); unit/integration/browser checks passed.
+- [ ] Campaign revenue progress metric: waits on the owner choosing a revenue goal and period.

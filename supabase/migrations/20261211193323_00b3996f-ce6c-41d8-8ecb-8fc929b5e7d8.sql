@@ -1,0 +1,2 @@
+ALTER POLICY "Admins manage prospects" ON public.prospects USING (public.has_role((select auth.uid()),'admin')) WITH CHECK (public.has_role((select auth.uid()),'admin'));
+ALTER POLICY "Admins manage interactions" ON public.prospect_interactions USING (public.has_role((select auth.uid()),'admin')) WITH CHECK (public.has_role((select auth.uid()),'admin'));

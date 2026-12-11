@@ -358,7 +358,7 @@ Consequences for later phases: an "order" will create (or link) a `quotes` row a
 | 1 | Service catalog (`service_packages`), admin catalog editor, Packages & Pricing, How It Works, Get Started, navigation, homepage featured packages | Done |
 | 2 | Checkout (guest + signed-in), email matching, payment option choice, PayPal order create/capture through the existing provider | Done |
 | 3 | Orders with price snapshots, deposit-triggered project activation, idempotent webhooks, failed-activation exception queue | Done; external PayPal sandbox transaction acceptance remains unverified |
-| 4 | Revenue Command Center metrics + lightweight CRM | Planned |
+| 4 | Revenue Command Center metrics + lightweight CRM | Done except campaign revenue progress (needs a goal) |
 
 # 13. Testing requirements
 
@@ -405,3 +405,10 @@ All payment tests use PayPal sandbox only, never live settings or funds. Do not 
 - Integration: concurrent capture and kickoff replays; catalog edits preserve snapshots; immutable original amounts; capture survives activation failure; retry; partial refund replay; stale capture after refund; full-project settlement; second invoice balance payment; reversal replay; unsigned notification rejected.
 - Browser e2e: administrator views captured amount and activation issue, retries kickoff; client sees one kickoff milestone; refunded order shows correct paid/balance amounts; client cannot read admin queue.
 - No real PayPal transaction or actual PayPal-signed webhook delivery was performed. Existing quote-to-payment and collaborator full browser regressions were not rerun in this phase; all existing unit tests were rerun.
+
+# 15. Phase 4 implementation
+
+- `public.prospects` (stage new → contacted → qualified → proposal_sent → negotiation → won/lost, estimated value, win probability) and `public.prospect_interactions` (call/email/meeting/note); admin-only RLS.
+- Metric definitions live in `src/lib/revenue.ts` (`computeRevenueMetrics`): gross = succeeded captures (incl. later refunded/disputed); refunds = succeeded refunds + disputed (reversed) captures; net = gross − refunds; receivables = unpaid part of sent/viewed/partially_paid/overdue/scheduled invoices (drafts such as future package balances are excluded); pipeline = open-stage prospect values; weighted = value × probability; conversion = won ÷ (won + lost); average deal = won prospects + active package orders.
+- Projects marked as test data are excluded from the dashboard.
+- Campaign revenue progress is not shown yet: it needs an owner-chosen goal.

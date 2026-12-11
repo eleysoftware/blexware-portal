@@ -18,3 +18,5 @@
 - Payment tests use synthetic sandbox records or intercepted sandbox-only PayPal requests; never use or switch live payment settings — protects real customers and funds.
 - Package order reads/retry actions require server-verified admin role; client project access continues through existing portal/RLS — keeps private order management separate from client collaboration.
 - Admin pages share the side menu in `src/routes/_authenticated/admin/route.tsx` (`AdminNav`); configuration cards live on `/admin/settings` tabs, not on the quote queue — keeps daily work separate from setup.
+- Revenue metric definitions live only in `src/lib/revenue.ts` and are computed server-side from payment/refund/invoice rows, never from quotes or pipeline — keeps cash figures honest.
+- CRM prospects (`public.prospects`, `prospect_interactions`) are admin-only and separate from `quotes`; `quote_id` links a prospect once a real quote exists — no second quote system.

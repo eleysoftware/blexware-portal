@@ -1,7 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { FilePlus2, Inbox, Package, Settings, ShoppingCart, Upload } from "lucide-react";
+import { FilePlus2, Gauge, Inbox, Package, Settings, ShoppingCart, Upload, Users } from "lucide-react";
 
 const groups = [
+  {
+    label: "Sales",
+    items: [
+      { title: "Command Center", to: "/admin/revenue", icon: Gauge, exact: false },
+      { title: "Prospects", to: "/admin/prospects", icon: Users, exact: false },
+    ],
+  },
   {
     label: "Operations",
     items: [

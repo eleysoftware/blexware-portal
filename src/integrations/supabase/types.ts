@@ -862,6 +862,108 @@ export type Database = {
           },
         ]
       }
+      prospect_interactions: {
+        Row: {
+          author_id: string | null
+          created_at: string
+          id: string
+          kind: string
+          occurred_at: string
+          prospect_id: string
+          summary: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          occurred_at?: string
+          prospect_id: string
+          summary: string
+        }
+        Update: {
+          author_id?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          occurred_at?: string
+          prospect_id?: string
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospect_interactions_prospect_id_fkey"
+            columns: ["prospect_id"]
+            isOneToOne: false
+            referencedRelation: "prospects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      prospects: {
+        Row: {
+          business_name: string | null
+          closed_at: string | null
+          created_at: string
+          created_by: string | null
+          email: string | null
+          estimated_value_cents: number
+          id: string
+          name: string
+          notes: string | null
+          phone: string | null
+          probability: number
+          quote_id: string | null
+          stage: string
+          updated_at: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_name?: string | null
+          closed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string | null
+          estimated_value_cents?: number
+          id?: string
+          name: string
+          notes?: string | null
+          phone?: string | null
+          probability?: number
+          quote_id?: string | null
+          stage?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          business_name?: string | null
+          closed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string | null
+          estimated_value_cents?: number
+          id?: string
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          probability?: number
+          quote_id?: string | null
+          stage?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prospects_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       provider_credentials: {
         Row: {
           name: string
