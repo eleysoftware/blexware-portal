@@ -67,3 +67,20 @@ test("prospect input requires a name and a valid email when given", () => {
   expect(prospectInputSchema.safeParse({ name: "Ada", email: "nope", estimatedValueCents: 0, probability: 10 }).success).toBe(false);
   expect(prospectInputSchema.parse({ name: "Ada", email: " ADA@X.COM ", estimatedValueCents: 0, probability: 10 }).email).toBe("ada@x.com");
 });
+
+test("campaign progress: $20,000 goal over Dec 11–20 counts only net collections in the window", async () => {
+  const { campaignProgress } = await import("../../src/lib/revenue");
+  const goal = { name: "10-day push", target_cents: 2_000_000, start_date: "2026-12-11", end_date: "2026-12-20" };
+  const p = campaignProgress(
+    [
+      { amount_cents: 600_000, status: "succeeded", paid_at: "2026-12-12T10:00:00Z", created_at: "" },
+      { amount_cents: 400_000, status: "succeeded", paid_at: "2026-12-10T10:00:00Z", created_at: "" },
+      { amount_cents: 300_000, status: "pending", paid_at: null, created_at: "2026-12-12T10:00:00Z" },
+    ],
+    [{ amount_cents: 100_000, status: "succeeded", created_at: "2026-12-13T00:00:00Z" }],
+    goal, new Date("2026-12-15T12:00:00Z"));
+  expect(p.collectedCents).toBe(500_000);
+  expect(p.remainingCents).toBe(1_500_000);
+  expect(p.percent).toBe(25);
+  expect(p.daysLeft).toBe(6);
+});

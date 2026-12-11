@@ -54,6 +54,20 @@ function RevenuePage() {
               </div>
             </section>
 
+            {d.campaign && (
+              <section aria-labelledby="campaign" className="rounded-xl border border-border bg-card p-5" data-testid="campaign-progress">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 id="campaign" className="font-display text-lg font-semibold">{d.campaign.name}</h2>
+                  <p className="text-sm text-slate">{d.campaign.start_date} – {d.campaign.end_date} · {d.campaign.daysLeft} day{d.campaign.daysLeft === 1 ? "" : "s"} left</p>
+                </div>
+                <p className="mt-2 text-2xl font-semibold">{formatMoney(d.campaign.collectedCents)} <span className="text-base font-normal text-slate">of {formatMoney(d.campaign.target_cents)} collected</span></p>
+                <div className="mt-3 h-3 rounded-full bg-surface" role="progressbar" aria-label="Campaign revenue progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={d.campaign.percent}>
+                  <div className="h-full rounded-full bg-primary" style={{ width: `${d.campaign.percent}%` }} />
+                </div>
+                <p className="mt-2 text-sm text-slate">{d.campaign.percent}% · {formatMoney(d.campaign.remainingCents)} to go. Counts net collections only.</p>
+              </section>
+            )}
+
             <section aria-labelledby="revenue-overview">
               <h2 id="revenue-overview" className="font-display text-xl font-semibold">Revenue overview</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

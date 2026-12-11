@@ -19,6 +19,7 @@ async def main():
             await nav.get_by_role("link",name="Command Center",exact=True).click()
             await expect(page.get_by_test_id("metric-net")).to_contain_text("Net collections")
             await expect(page.get_by_test_id("metric-pipeline")).to_be_visible()
+            await expect(page.get_by_test_id("campaign-progress")).to_contain_text("of $20,000 collected")
             await page.screenshot(path=str(Path(sys.argv[1]).parent/"dashboard.png"))
             print("PASS: admin opens the Revenue Command Center")
             await page.get_by_role("link",name="Add prospect",exact=True).click()

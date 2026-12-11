@@ -104,3 +104,23 @@ export function collectionTrend(payments: PaymentRow[], refunds: RefundRow[], no
   for (const r of refunds) if (r.status === "succeeded") add(r.created_at, -Number(r.amount_cents));
   return keys.map((month) => ({ month, netCents: totals.get(month) ?? 0 }));
 }
+
+export interface RevenueGoal { name: string; target_cents: number; start_date: string; end_date: string }
+
+/** Net collections inside the goal window (inclusive UTC dates) versus the target. */
+export function campaignProgress(payments: PaymentRow[], refunds: RefundRow[], goal: RevenueGoal, now: Date) {
+  const inWindow = (iso: string | null) => { const d = iso?.slice(0, 10); return !!d && d >= goal.start_date && d <= goal.end_date; };
+  const collected =
+    payments.filter((p) => CAPTURED.has(p.status) && inWindow(p.paid_at ?? p.created_at)).reduce((s, p) => s + Number(p.amount_cents), 0) -
+    payments.filter((p) => p.status === "disputed" && inWindow(p.paid_at ?? p.created_at)).reduce((s, p) => s + Number(p.amount_cents), 0) -
+    refunds.filter((r) => r.status === "succeeded" && inWindow(r.created_at)).reduce((s, r) => s + Number(r.amount_cents), 0);
+  const end = Date.parse(`${goal.end_date}T23:59:59Z`);
+  const daysLeft = Math.max(0, Math.ceil((end - now.getTime()) / 86_400_000));
+  return {
+    ...goal,
+    collectedCents: collected,
+    remainingCents: Math.max(0, goal.target_cents - collected),
+    percent: goal.target_cents > 0 ? Math.min(100, Math.round((Math.max(0, collected) / goal.target_cents) * 100)) : 0,
+    daysLeft,
+  };
+}

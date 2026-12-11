@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { collectionTrend, computeRevenueMetrics, type InvoiceRow, type PaymentRow, type RefundRow } from "@/lib/revenue";
+import { campaignProgress, collectionTrend, computeRevenueMetrics, type RevenueGoal, type InvoiceRow, type PaymentRow, type RefundRow } from "@/lib/revenue";
 
 export interface RevenueDashboard {
   metrics: ReturnType<typeof computeRevenueMetrics> & { activeOrders: number; activeProjects: number };
@@ -7,6 +7,7 @@ export interface RevenueDashboard {
   recentTransactions: { id: string; kind: "payment" | "refund"; amountCents: number; status: string; at: string; invoiceNumber: string; client: string; quoteId: string }[];
   outstanding: { id: string; invoiceNumber: string; client: string; quoteId: string; dueCents: number; status: string; dueDate: string | null }[];
   stageCounts: Record<string, { count: number; valueCents: number }>;
+  campaign: ReturnType<typeof campaignProgress> | null;
   orders: { id: string; orderNumber: string; quoteId: string; status: string; paymentStatus: string; totalCents: number; paidCents: number; createdAt: string; name: string }[];
 }
 
@@ -73,7 +74,13 @@ export async function loadRevenueDashboard(db: SupabaseClient, opts: { includeTe
     .map((i) => ({ id: String(i.id), invoiceNumber: String(i.invoice_number), client: clientOf(String(i.quote_id)), quoteId: String(i.quote_id), dueCents: Math.max(0, Number(i.amount_cents) - Number(i.amount_paid_cents)), status: String(i.status), dueDate: (i.due_date as string | null) ?? null }))
     .filter((i) => i.dueCents > 0)
     .sort((a, b) => b.dueCents - a.dueCents);
+  const { data: goalRow } = await db.from("app_settings").select("value").eq("key", "revenue_goal").maybeSingle();
+  const goal = goalRow?.value as RevenueGoal | undefined;
+  const campaign = goal && goal.target_cents > 0
+    ? campaignProgress((payments ?? []) as PaymentRow[], (refunds ?? []) as RefundRow[], goal, opts.now ?? new Date())
+    : null;
   return {
+    campaign,
     metrics: {
       ...base,
       activeOrders: (orders ?? []).filter((o) => o.status === "active").length,

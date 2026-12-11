@@ -1,0 +1,2 @@
+INSERT INTO public.app_settings (key, value) VALUES ('revenue_goal', '{"name":"10-day revenue push","target_cents":2000000,"start_date":"2026-12-11","end_date":"2026-12-20"}'::jsonb)
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now();

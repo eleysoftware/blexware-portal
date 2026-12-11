@@ -17,4 +17,4 @@
 - [x] Phase 3: immutable orders, atomic capture/refund accounting, deposit-triggered kickoff, admin exception retry; unit/integration/browser e2e checks passed.
 - [ ] External PayPal sandbox acceptance (real approval/capture/refund and signed delivery): requires an isolated sandbox runtime; no live settings permitted.
 - [x] Phase 4: Revenue Command Center dashboard (/admin/revenue) and lightweight CRM (/admin/prospects); unit/integration/browser checks passed.
-- [ ] Campaign revenue progress metric: waits on the owner choosing a revenue goal and period.
+- [x] Campaign revenue progress: $20,000 goal, Dec 11–20, 2026.
