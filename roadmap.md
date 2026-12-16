@@ -21,3 +21,6 @@
 
 ## Home page hero and motion
 - [x] Full-width hero with four approved developer photos rotating every 6 seconds, parallax, scroll-in animations and hover feedback.
+
+## About page delivery discipline
+- [x] Update the selected Scrum copy and two team photos; desktop and mobile presentation verified.

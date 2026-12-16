@@ -7,8 +7,8 @@ import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeading } from "@/components/Section";
 import { processSteps } from "@/content/services";
 import teamCollab from "@/assets/team-collab.jpg";
-import workshopImage from "@/assets/workshop.jpg";
-import engineerPortrait from "@/assets/engineer-portrait.jpg";
+import workshopImage from "@/assets/about-scrum-workshop.webp";
+import engineerPortrait from "@/assets/about-developer-focus.webp";
 
 const title = "About BLEXware — Custom Software Development Studio";
 const description =
@@ -133,26 +133,26 @@ function AboutPage() {
 
       <Section tone="dark">
         <SectionHeading
-          eyebrow="The people"
-          title="You will know the engineers building your product"
-          description="No account-manager relay. The people in discovery are the people writing the code and answering your questions after launch."
+          eyebrow="Delivery discipline"
+          title="True Scrum collaboration, zero account-manager translation"
+          description="You get real answers from the engineers doing the work, coordinated through a Scrum Master dedicated to clearing blockers and guarding developer flow so delivery stays on schedule."
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           <img
             src={workshopImage}
-            alt="A BLEXware tech lead facilitating a discovery workshop at a whiteboard with clients"
+            alt="A Scrum Master facilitating a software team's sprint discussion at a Kanban board"
             loading="lazy"
-            width={1200}
-            height={800}
-            className="h-full w-full rounded-2xl object-cover shadow-card"
+            width={1536}
+            height={1024}
+            className="aspect-[3/2] w-full rounded-2xl object-cover shadow-card"
           />
           <img
             src={engineerPortrait}
-            alt="A BLEXware engineer building an analytics dashboard at a standing desk"
+            alt="A software engineer working with a code editor and application dashboard on two monitors"
             loading="lazy"
-            width={1000}
-            height={1000}
-            className="h-full w-full rounded-2xl object-cover shadow-card"
+            width={1024}
+            height={1024}
+            className="aspect-[3/2] w-full rounded-2xl object-cover shadow-card"
           />
         </div>
       </Section>
