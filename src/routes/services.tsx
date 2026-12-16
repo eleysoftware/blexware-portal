@@ -30,9 +30,9 @@ const icons = {
   plug: Plug,
 } as const;
 
-const title = "Services — Web, Mobile, AI & Custom Software | BLEXware";
+const title = "Custom Web Application & Mobile App Development | BLEXware";
 const description =
-  "Websites, web applications, mobile apps, AI solutions, automation, consulting, maintenance, cloud migration, and custom APIs — delivered by one team.";
+  "Custom web application development, mobile app development, AI automation, website maintenance services, cloud migration, and custom API development — from one team.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -58,7 +58,7 @@ function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Everything required to ship and keep software running"
-        description="Nine service lines, one accountable team. No hand-offs to a subcontractor you never met."
+        description="Custom web applications, mobile apps, AI automation, maintenance, and more — nine service lines, one accountable team. No hand-offs to a subcontractor you never met."
       />
 
       <Section tone="dark">

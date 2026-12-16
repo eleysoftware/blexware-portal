@@ -15,7 +15,7 @@ import { CONTACT_EMAIL } from "@/content/site";
 import consultationImage from "@/assets/consultation.jpg";
 
 
-const title = "Contact BLEXware — Start a Conversation";
+const title = "Contact BLEXware — Custom Software & AI Automation";
 const description =
   "Get in touch with BLEXware about a website, web application, mobile app, or AI automation project. We reply to every inquiry within one business day.";
 

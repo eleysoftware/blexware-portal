@@ -8,7 +8,7 @@ import { Section, SectionHeading } from "@/components/Section";
 import { publicPackagesQuery } from "@/lib/packages-query";
 import { breadcrumbLd, pageSeo } from "@/lib/seo";
 
-const title = "Packages & Pricing — Websites, Lead Systems & Automation | BLEXware";
+const title = "Website Design & Business Automation Packages | BLEXware";
 const description =
   "Clear starting prices for websites, lead conversion systems, business automation, consulting and short-term rental setup — pay in full or start with a deposit.";
 

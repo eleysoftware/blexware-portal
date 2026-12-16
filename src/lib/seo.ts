@@ -40,7 +40,7 @@ export const organizationLd = {
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.png`,
         description:
-          "Custom websites, web applications, mobile apps, and AI automation for growing businesses.",
+          "Custom software development company building websites, web applications, mobile apps, and AI automation for growing businesses.",
       },
       {
         "@type": "WebSite",

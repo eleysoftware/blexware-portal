@@ -23,7 +23,7 @@ import { industries } from "@/content/industries";
 import { featuredServices } from "@/content/services";
 import { budgetRanges, projectTypes } from "@/content/site";
 
-const title = "Get a Free Quote — BLEXware";
+const title = "Free Software Development Quote | BLEXware";
 const description =
   "Answer eight short steps and get a realistic scope, timeline, and budget for your website, web app, mobile app, or AI automation project.";
 

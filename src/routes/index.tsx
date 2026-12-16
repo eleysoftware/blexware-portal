@@ -45,9 +45,9 @@ const icons = {
   plug: Plug,
 } as const;
 
-const title = "BLEXware — Custom Software, Web Apps & AI Automation";
+const title = "Custom Software Development Company | BLEXware";
 const description =
-  "BLEXware designs and builds custom websites, web applications, mobile apps, and AI automation for businesses across 25+ industries. Get a free quote.";
+  "BLEXware is a custom software development company building websites, web applications, mobile apps, and AI automation for growing businesses. Get a free quote.";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.prefetchQuery(publicPackagesQuery),
@@ -79,7 +79,7 @@ function Home() {
               Websites · Web Apps · Mobile · AI
             </Badge>
             <h1 className="mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
-              Custom software for businesses that outgrew the template.
+              Custom software development for businesses that outgrew the template.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate">
               We build the websites, portals, and automations that replace the spreadsheets, manual

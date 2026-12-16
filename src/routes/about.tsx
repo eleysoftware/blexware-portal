@@ -10,7 +10,7 @@ import teamCollab from "@/assets/team-collab.jpg";
 import workshopImage from "@/assets/workshop.jpg";
 import engineerPortrait from "@/assets/engineer-portrait.jpg";
 
-const title = "About BLEXware — Custom Software Built Around People";
+const title = "About BLEXware — Custom Software Development Studio";
 const description =
   "BLEXware is a software studio building custom websites, applications, and AI automation — and long-term relationships with the people we build for.";
 

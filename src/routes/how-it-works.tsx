@@ -6,7 +6,7 @@ import { Section, SectionHeading } from "@/components/Section";
 import { processSteps } from "@/content/services";
 import { breadcrumbLd, pageSeo } from "@/lib/seo";
 
-const title = "How It Works — From First Call to Launch | BLEXware";
+const title = "Our Software Development Process — How It Works | BLEXware";
 const description =
   "Choose a package or request a quote, approve the plan, pay securely, and follow your project in your own client portal from kickoff to launch.";
 

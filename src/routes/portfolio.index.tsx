@@ -8,7 +8,7 @@ import { Section } from "@/components/Section";
 import { Badge } from "@/components/ui/badge";
 import { portfolio } from "@/content/portfolio";
 
-const title = "Portfolio — Software We've Shipped | BLEXware";
+const title = "Custom Software Case Studies & Portfolio | BLEXware";
 const description =
   "Case studies from BLEXware: Build Financial Wellness, KYC Investments, and SportE Golf — production platforms in finance, investment, and sports technology.";
 

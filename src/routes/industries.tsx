@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { industriesByGroup, industryGroups } from "@/content/industries";
 import { getProject } from "@/content/portfolio";
 
-const title = "Industries We Serve — BLEXware";
+const title = "Custom Software for 25+ Industries | BLEXware";
 const description =
   "Custom software for 25+ industries across business services, real estate, sports, entertainment, healthcare, education, nonprofit, and technology.";
 
