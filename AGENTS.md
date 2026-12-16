@@ -20,3 +20,4 @@
 - Admin pages share the side menu in `src/routes/_authenticated/admin/route.tsx` (`AdminNav`); configuration cards live on `/admin/settings` tabs, not on the quote queue — keeps daily work separate from setup.
 - Revenue metric definitions live only in `src/lib/revenue.ts` and are computed server-side from payment/refund/invoice rows, never from quotes or pipeline — keeps cash figures honest.
 - CRM prospects (`public.prospects`, `prospect_interactions`) are admin-only and separate from `quotes`; `quote_id` links a prospect once a real quote exists — no second quote system.
+- Scroll-in animation goes through `useReveal` (`src/hooks/use-reveal.ts`, built into `Section`/`CtaBand`, grids opt in with `reveal-stagger`) and stays off on portal, admin, payment and sign-in paths; content must remain visible without JS and under reduced motion — working screens stay still and nothing can get stuck hidden.

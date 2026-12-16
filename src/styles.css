@@ -183,6 +183,10 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -248,6 +252,103 @@
   color: oklch(1 0 0);
   &:hover {
     background-color: oklch(0.499 0.076 169.7);
+  }
+}
+
+/* Darkens hero photos so the headline and buttons stay readable on top. */
+@utility hero-scrim {
+  background-image: linear-gradient(
+    to bottom,
+    oklch(0.185 0.012 255 / 30%) 0%,
+    oklch(0.185 0.012 255 / 10%) 35%,
+    oklch(0.185 0.012 255 / 75%) 72%,
+    oklch(0.185 0.012 255) 100%
+  );
+
+  @media (width >= 64rem) {
+    background-image:
+      linear-gradient(
+        to right,
+        oklch(0.185 0.012 255) 0%,
+        oklch(0.185 0.012 255) 22%,
+        oklch(0.185 0.012 255 / 84%) 36%,
+        oklch(0.185 0.012 255 / 40%) 56%,
+        oklch(0.185 0.012 255 / 6%) 78%,
+        oklch(0.185 0.012 255 / 0%) 100%
+      ),
+      linear-gradient(to top, oklch(0.185 0.012 255 / 45%) 0%, transparent 30%);
+  }
+}
+
+/* Staggered entrance for content at the top of a page (CSS only). */
+@utility hero-rise {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--rise, 0) * 110ms + 80ms);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* Scroll reveal: set by useReveal only for content that starts below the fold. */
+[data-reveal] {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[data-reveal="pending"] .reveal-stagger > * {
+  opacity: 0;
+}
+[data-reveal="shown"] .reveal-stagger > * {
+  animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+[data-reveal="shown"] .reveal-stagger > :nth-child(2) { animation-delay: 70ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(3) { animation-delay: 140ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(4) { animation-delay: 210ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(5) { animation-delay: 280ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(6) { animation-delay: 350ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(7) { animation-delay: 420ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(8) { animation-delay: 490ms; }
+[data-reveal="shown"] .reveal-stagger > :nth-child(n + 9) { animation-delay: 560ms; }
+
+/* Underline that grows under menu links on hover and on the current page. */
+@utility nav-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.75rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--mint);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after,
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Photo inside a card zooms gently when the card is hovered. */
+@utility zoom-frame {
+  overflow: hidden;
+
+  & > img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover & > img {
+    transform: scale(1.05);
   }
 }
 

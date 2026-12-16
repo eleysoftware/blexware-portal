@@ -39,7 +39,7 @@ export function Header() {
             <Link
               key={link.to}
               to={link.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-slate transition-colors hover:text-headline"
+              className="nav-underline rounded-md px-3 py-2 text-sm font-medium text-slate transition-colors hover:text-headline"
               activeProps={{ className: "text-headline" }}
             >
               {link.label}

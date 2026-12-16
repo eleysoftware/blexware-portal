@@ -18,3 +18,6 @@
 - [ ] External PayPal sandbox acceptance (real approval/capture/refund and signed delivery): requires an isolated sandbox runtime; no live settings permitted.
 - [x] Phase 4: Revenue Command Center dashboard (/admin/revenue) and lightweight CRM (/admin/prospects); unit/integration/browser checks passed.
 - [x] Campaign revenue progress: $20,000 goal, Dec 11–20, 2026.
+
+## Home page hero and motion
+- [x] Full-width hero with four approved developer photos rotating every 6 seconds, parallax, scroll-in animations and hover feedback.

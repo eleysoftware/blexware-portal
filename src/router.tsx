@@ -9,6 +9,7 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    scrollRestorationBehavior: "instant", // page changes jump to the top; only in-page jumps glide
     defaultPreloadStaleTime: 0,
   });
 

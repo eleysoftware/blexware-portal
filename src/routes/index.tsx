@@ -1,6 +1,7 @@
 import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import type { CSSProperties } from "react";
 
 import { PackageCard } from "@/components/PackageCard";
 import { publicPackagesQuery } from "@/lib/packages-query";
@@ -21,11 +22,10 @@ import {
 } from "lucide-react";
 
 import { CtaBand } from "@/components/CtaBand";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { Section, SectionHeading } from "@/components/Section";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import heroPortrait from "@/assets/hero-portrait.jpg";
 
 import { articles, formatDate } from "@/content/articles";
 import { industryGroups } from "@/content/industries";
@@ -50,7 +50,9 @@ const description =
   "BLEXware is a custom software development company building websites, web applications, mobile apps, and AI automation for growing businesses. Get a free quote.";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.prefetchQuery(publicPackagesQuery),
+  // Returned so the browser starts with the same packages the server rendered.
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(publicPackagesQuery).catch(() => []),
   head: () => ({
     meta: [
       { title },
@@ -68,62 +70,70 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { data: packages = [] } = useQuery(publicPackagesQuery); // homepage must never fail if the catalog is unreachable
+  const initialPackages = Route.useLoaderData();
+  // homepage must never fail if the catalog is unreachable
+  const { data: packages = [] } = useQuery({ ...publicPackagesQuery, initialData: initialPackages });
   const featured = packages.filter((p) => p.featured).slice(0, 3);
   return (
     <>
-      <section className="hero-gradient relative overflow-hidden bg-surface">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
-          <div>
-            <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs font-semibold">
-              Websites · Web Apps · Mobile · AI
-            </Badge>
-            <h1 className="mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
-              Custom software development for businesses that outgrew the template.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate">
-              We build the websites, portals, and automations that replace the spreadsheets, manual
-              hand-offs, and off-the-shelf tools holding your business together.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="shadow-cta">
-                <Link to="/free-quote">
-                  Get a Free Quote
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/packages">View Packages</Link>
-              </Button>
-            </div>
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-6">
-              {[
-                { value: "25+", label: "Industries served" },
-                { value: "9", label: "Service lines" },
-                { value: "7-step", label: "Delivery process" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block text-2xl font-bold text-headline">{stat.value}</span>
-                    <span className="mt-1 block text-xs text-slate">{stat.label}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="relative">
-            <img
-              src={heroPortrait}
-              alt="A BLEXware consultant smiling while working with a client on a laptop"
-              width={1344}
-              height={896}
-              className="w-full rounded-2xl object-cover"
-            />
-          </div>
+      <HeroSlideshow>
+        <span
+          className="hero-rise inline-flex rounded-full border border-border bg-background/60 px-3 py-1 text-xs font-semibold text-headline backdrop-blur-sm"
+          style={{ "--rise": 0 } as CSSProperties}
+        >
+          Websites · Web Apps · Mobile · AI
+        </span>
+        <h1
+          className="hero-rise mt-5 text-4xl leading-[1.08] sm:text-5xl xl:text-6xl"
+          style={{ "--rise": 1 } as CSSProperties}
+        >
+          Custom software development for businesses that outgrew the template.
+        </h1>
+        <p
+          className="hero-rise mt-6 text-lg leading-relaxed text-headline/85"
+          style={{ "--rise": 2 } as CSSProperties}
+        >
+          We build the websites, portals, and automations that replace the spreadsheets, manual
+          hand-offs, and off-the-shelf tools holding your business together.
+        </p>
+        <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ "--rise": 3 } as CSSProperties}>
+          <Button asChild size="lg" className="cta-emerald! group shadow-cta">
+            <Link to="/free-quote">
+              Get a Free Quote
+              <ArrowRight
+                className="size-4 transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Link>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="border-headline/40 bg-background/50 text-headline backdrop-blur-sm hover:bg-headline hover:text-background"
+          >
+            <Link to="/packages">View Packages</Link>
+          </Button>
         </div>
-      </section>
+        <dl
+          className="hero-rise mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-headline/20 pt-6"
+          style={{ "--rise": 4 } as CSSProperties}
+        >
+          {[
+            { value: "25+", label: "Industries served" },
+            { value: "9", label: "Service lines" },
+            { value: "7-step", label: "Delivery process" },
+          ].map((stat) => (
+            <div key={stat.label}>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block text-2xl font-bold text-headline">{stat.value}</span>
+                <span className="mt-1 block text-xs text-headline/75">{stat.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </HeroSlideshow>
 
       <Section tone="dark">
         <SectionHeading
@@ -131,7 +141,7 @@ function Home() {
           title="One partner from first sketch to ongoing support"
           description="Nine service lines that cover the entire life of a product — not just the launch."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="reveal-stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = icons[service.icon];
             return (
@@ -164,7 +174,7 @@ function Home() {
             title="Start with a clear price"
             description="Popular packages with upfront pricing. Pay in full or start with a deposit."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="reveal-stagger mt-12 grid gap-6 md:grid-cols-3">
             {featured.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} compact />
             ))}
@@ -186,7 +196,7 @@ function Home() {
           title="We speak your industry before the first meeting"
           description="Eight sectors, twenty-five specialties. Each one gets software shaped around how that business actually runs."
         />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reveal-stagger mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {industryGroups.map((group) => (
             <Link
               key={group.id}
@@ -209,7 +219,7 @@ function Home() {
           eyebrow="Selected work"
           title="Products in production, not concept slides"
         />
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="reveal-stagger mt-12 grid gap-6 lg:grid-cols-3">
           {portfolio.map((project) => (
             <Link
               key={project.slug}
@@ -217,14 +227,16 @@ function Home() {
               params={{ slug: project.slug }}
               className="card-lift group overflow-hidden rounded-xl border border-border bg-surface shadow-card"
             >
-              <img
-                src={project.image}
-                alt={project.imageAlt}
-                loading="lazy"
-                width={1200}
-                height={800}
-                className="aspect-[3/2] w-full object-cover"
-              />
+              <div className="zoom-frame">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  width={1200}
+                  height={800}
+                  className="aspect-[3/2] w-full object-cover"
+                />
+              </div>
               <div className="p-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   {project.category}
@@ -243,11 +255,11 @@ function Home() {
           title="A seven-step process with no mystery phases"
           description="You always know what is happening now, what is next, and what it costs."
         />
-        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="reveal-stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => (
             <li
               key={step.name}
-              className="rounded-xl border border-border bg-surface p-6 shadow-card"
+              className="card-lift rounded-xl border border-border bg-surface p-6 shadow-card"
             >
               <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">
                 {index + 1}
@@ -264,11 +276,11 @@ function Home() {
 
       <Section tone="dark">
         <SectionHeading eyebrow="Clients" title="What working with us is like" />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        <div className="reveal-stagger mt-12 grid gap-5 sm:grid-cols-2">
           {testimonials.map((item) => (
             <figure
               key={item.id}
-              className="flex h-full flex-col rounded-xl border border-border bg-background p-6 shadow-card"
+              className="card-lift flex h-full flex-col rounded-xl border border-border bg-background p-6 shadow-card"
             >
               <div className="flex gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
                 {Array.from({ length: item.rating }).map((_, i) => (
@@ -305,7 +317,7 @@ function Home() {
               <Link to="/security">Read our security practices</Link>
             </Button>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="reveal-stagger grid gap-4 sm:grid-cols-2">
             {[
               { icon: ShieldCheck, text: "Encrypted in transit and at rest" },
               { icon: BadgeCheck, text: "WCAG 2.2 AA accessibility target" },
@@ -314,7 +326,7 @@ function Home() {
             ].map((item) => (
               <li
                 key={item.text}
-                className="flex gap-3 rounded-xl border border-border bg-surface p-5 text-sm text-slate shadow-card"
+                className="card-lift flex gap-3 rounded-xl border border-border bg-surface p-5 text-sm text-slate shadow-card"
               >
                 <item.icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
                 {item.text}
@@ -326,22 +338,24 @@ function Home() {
 
       <Section tone="dark">
         <SectionHeading eyebrow="Resources" title="Notes from the build" />
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="reveal-stagger mt-12 grid gap-6 lg:grid-cols-3">
           {articles.slice(0, 3).map((article) => (
             <Link
               key={article.slug}
               to="/resources/$slug"
               params={{ slug: article.slug }}
-              className="card-lift overflow-hidden rounded-xl border border-border bg-background shadow-card"
+              className="card-lift group overflow-hidden rounded-xl border border-border bg-background shadow-card"
             >
-              <img
-                src={article.image}
-                alt={article.imageAlt}
-                loading="lazy"
-                width={1200}
-                height={700}
-                className="aspect-[12/7] w-full object-cover"
-              />
+              <div className="zoom-frame">
+                <img
+                  src={article.image}
+                  alt={article.imageAlt}
+                  loading="lazy"
+                  width={1200}
+                  height={700}
+                  className="aspect-[12/7] w-full object-cover"
+                />
+              </div>
               <div className="p-6">
                 <p className="text-xs text-slate">
                   {formatDate(article.publishedDate)} · {article.readTime}
