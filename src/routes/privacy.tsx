@@ -2,7 +2,7 @@ import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage } from "@/components/LegalPage";
-import { CONTACT_EMAIL } from "@/content/site";
+import { SUPPORT_EMAIL } from "@/content/site";
 
 const title = "Privacy Policy — BLEXware";
 const description =
@@ -86,8 +86,8 @@ function PrivacyPage() {
             <p>
               You may request access to, correction of, or deletion of your personal data, and you
               may object to certain processing. Email{" "}
-              <a className="text-primary underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
+              <a className="text-primary underline underline-offset-2" href={`mailto:${SUPPORT_EMAIL}`}>
+                {SUPPORT_EMAIL}
               </a>{" "}
               and we will respond within 30 days.
             </p>

@@ -2,7 +2,7 @@ import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage } from "@/components/LegalPage";
-import { CONTACT_EMAIL } from "@/content/site";
+import { SUPPORT_EMAIL } from "@/content/site";
 
 const title = "Terms of Service — BLEXware";
 const description =
@@ -89,8 +89,8 @@ function TermsPage() {
           body: (
             <p>
               Questions about these terms:{" "}
-              <a className="text-primary underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
+              <a className="text-primary underline underline-offset-2" href={`mailto:${SUPPORT_EMAIL}`}>
+                {SUPPORT_EMAIL}
               </a>
               .
             </p>

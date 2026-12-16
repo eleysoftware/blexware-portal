@@ -2,7 +2,7 @@ import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage } from "@/components/LegalPage";
-import { CONTACT_EMAIL } from "@/content/site";
+import { SUPPORT_EMAIL } from "@/content/site";
 
 const title = "Security & Compliance — BLEXware";
 const description =
@@ -88,8 +88,8 @@ function SecurityPage() {
           body: (
             <p>
               Found something? Email{" "}
-              <a className="text-primary underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
+              <a className="text-primary underline underline-offset-2" href={`mailto:${SUPPORT_EMAIL}`}>
+                {SUPPORT_EMAIL}
               </a>{" "}
               with details and steps to reproduce. We acknowledge reports within two business days and
               will not pursue action against good-faith research.

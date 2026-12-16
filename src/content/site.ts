@@ -3,6 +3,8 @@ import { readEnv } from "@/config/env";
 export const SITE_URL = readEnv("VITE_APP_URL", "APP_URL")?.replace(/\/$/, "") ?? "https://blexware.com";
 export const SITE_NAME = "BLEXware";
 export const CONTACT_EMAIL = "hello@blexware.com";
+/** Shown on the Privacy, Terms and Security pages. */
+export const SUPPORT_EMAIL = "support@blexware.com";
 
 export const projectTypes = [
   "Website",

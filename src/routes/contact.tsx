@@ -1,9 +1,10 @@
 import { breadcrumbLd, pageSeo } from "@/lib/seo";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Clock, Mail, MessageSquare, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
@@ -12,19 +13,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CONTACT_EMAIL } from "@/content/site";
+import { contactSchema } from "@/lib/contact-schema";
+import { submitContact } from "@/lib/contact.functions";
 import consultationImage from "@/assets/consultation.jpg";
 
 
 const title = "Contact BLEXware — Custom Software & AI Automation";
 const description =
   "Get in touch with BLEXware about a website, web application, mobile app, or AI automation project. We reply to every inquiry within one business day.";
-
-const schema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(80),
-  email: z.string().trim().email("Enter a valid email address").max(160),
-  company: z.string().trim().max(120).optional(),
-  message: z.string().trim().min(20, "Tell us a little more (20+ characters)").max(2000),
-});
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -46,11 +42,21 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const formRef = useRef<HTMLFormElement>(null);
+  const send = useServerFn(submitContact);
+  const submission = useMutation({
+    mutationFn: send,
+    onSuccess: () => {
+      formRef.current?.reset();
+      toast.success("Thanks — we'll reply within one business day.");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(event.currentTarget));
-    const result = schema.safeParse(data);
+    const result = contactSchema.safeParse(data);
 
     if (!result.success) {
       const next: Record<string, string> = {};
@@ -61,8 +67,7 @@ function ContactPage() {
     }
 
     setErrors({});
-    event.currentTarget.reset();
-    toast.success("Thanks — we'll reply within one business day.");
+    submission.mutate({ data: result.data });
   };
 
   return (
@@ -76,6 +81,7 @@ function ContactPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <form
+            ref={formRef}
             onSubmit={onSubmit}
             noValidate
             className="section-dark self-start rounded-2xl border border-border p-7 shadow-card sm:p-9"
@@ -99,8 +105,8 @@ function ContactPage() {
                 </Field>
               </div>
             </div>
-            <Button type="submit" size="lg" className="mt-6 shadow-cta">
-              Send message
+            <Button type="submit" size="lg" className="mt-6 shadow-cta" disabled={submission.isPending}>
+              {submission.isPending ? "Sending…" : "Send message"}
             </Button>
             <p className="mt-4 text-xs leading-relaxed text-slate">
               We use your details only to respond to this inquiry. See our{" "}

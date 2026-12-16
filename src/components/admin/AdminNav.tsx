@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { FilePlus2, Gauge, Inbox, Package, Settings, ShoppingCart, Upload, Users } from "lucide-react";
+import { FilePlus2, Gauge, Inbox, Mail, Package, Settings, ShoppingCart, Upload, Users } from "lucide-react";
 
 const groups = [
   {
@@ -13,6 +13,7 @@ const groups = [
     label: "Operations",
     items: [
       { title: "Quote queue", to: "/admin", icon: Inbox, exact: true },
+      { title: "Messages", to: "/admin/messages", icon: Mail, exact: false },
       { title: "Package orders", to: "/admin/orders", icon: ShoppingCart, exact: false },
       { title: "New invoice", to: "/admin/invoices/new", icon: FilePlus2, exact: false },
       { title: "Import project", to: "/admin/import", icon: Upload, exact: false },
